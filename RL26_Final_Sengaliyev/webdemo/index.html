@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lead follow-up agent: live demo</title>
+<meta name="claude:search" content="Live demo of a reinforcement learning agent that decides how to follow up a sales lead over 14 days. A trained Q-learning agent and a fixed sales script handle the same simulated lead side by side, day by day, with the agent's Q-values shown for each decision and a running scoreboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef4f0);--mute:light-dark(#5b5f66,#9fb0a6);--line:light-dark(#e4e6e8,#1d3328);--cell:light-dark(#f3f4f5,#10241a);--g:#00a862;--mist:light-dark(#eafaf2,#0d2a1c);--msg:light-dark(#b9dcf5,#2b5f86);--call:light-dark(#257de0,#338ced);--red:light-dark(#d9480f,#f0784a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding-block:28px 14px}h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 8px}
+header p{margin:0;color:var(--mute);max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;padding-block:16px;border-bottom:1px solid var(--line)}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.p{background:var(--g);border-color:var(--g);color:#fff}
+button:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+</style>
+<header class="wrap"><h1>When should a manager call a lead?</h1>
+<p>The trained Q-learning agent and a fixed sales script each get an identical copy of the same new lead. Each day, both choose to wait, message, call or invite. A lead succeeds when it becomes a sale; it fails when it blocks us, leaves for a competitor or the 14 days run out.</p></header>
+<div class="wrap bar">
+<button class="p" id="next">Next day</button><button id="auto">Auto-play</button><button id="new">New lead</button><button id="bulk">Run 1,000 leads</button>
+</div>
+<style>
+.lanes{display:grid;gap:18px;padding-block:20px}
+.lane{border:1px solid var(--line);border-radius:14px;padding:18px}
+.lane.ag{background:var(--mist);border-color:transparent}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:baseline}
+.top h2{font-size:22px;margin:0}
+.state{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:14px}
+.state b{color:var(--ink);font-weight:600}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;margin:14px 0 8px}
+.d{aspect-ratio:1;border-radius:8px;background:var(--cell);display:grid;place-items:center;font:600 clamp(11px,1.6vw,17px) "Space Grotesk",sans-serif;position:relative}
+.d small{position:absolute;bottom:-17px;font:400 11px Inter;color:var(--mute)}
+.d.a0{background:light-dark(#d5d8db,#2a3a32)}.d.a1{background:var(--msg)}.d.a2{background:var(--call);color:#fff}.d.a3{background:var(--g);color:#fff}
+.d.now{outline:2px dashed var(--mute);outline-offset:2px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:22px;align-items:center}
+.res{font-weight:600}.res.sale{color:var(--g)}.res.blocked{color:var(--red)}
+.num{font-size:26px}
+.why{margin-top:14px;display:grid;gap:6px}
+.why h3{margin:0;font:600 14px Inter;color:var(--mute)}
+.qr{display:grid;grid-template-columns:86px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:14px}
+.qb{height:14px;border-radius:4px;background:light-dark(#c9d2cd,#2f4a3c)}.qr.best .qb{background:var(--g)}.qr.best{font-weight:600}
+.legend{color:var(--mute);font-size:13px}
+</style>
+<main class="wrap lanes" id="lanes"></main>
+<style>
+.score{border-top:1px solid var(--line);padding-block:22px 34px;display:grid;gap:14px}
+.score h2{font-size:24px;margin:0}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 90px;gap:10px;align-items:center}
+.track{height:22px;background:var(--cell);border-radius:6px;overflow:hidden}.fill{height:100%;border-radius:6px;background:var(--g)}.fill.sc{background:light-dark(#9aa1a8,#4d5c54)}
+.meta{color:var(--mute);font-size:14px}
+@media(max-width:600px){.row{grid-template-columns:100px minmax(0,1fr) 72px;font-size:14px}}
+</style>
+<section class="wrap score"><h2>Scoreboard</h2>
+<p class="meta" id="sm">Play leads one by one, or press Run 1,000 leads.</p>
+<div class="rows" id="rows"></div>
+<p class="legend">Profit per lead: sale +10, blocked −1, message −0.1, call −0.3, invite −0.3. Simulator from the project code (leadrl/env.py), ported to the browser; agent = Q-table of Q-learning, seed 0.</p></section>
+<script>
+{
+// Exact port of leadrl/env.py + baselines.script_policy (used by the page and by the node test)
+const DAYS=14, ACT=["WAIT","MESSAGE","CALL","INVITE"];
+const R_SALE=10, R_BLOCK=-1, COST=[0,-0.1,-0.3,-0.3];
+const P_COOL_WAIT=0.25, P_CALM_WAIT=0.5, P_UP={1:0.25,2:0.55}, P_ANNOY={1:0.3,2:0.5,3:0.5};
+const P_BLOCK={1:0.2,2:0.35,3:0.3}, P_SALE=[0.02,0.12,0.40], SALE_MULT=[1,0.7,0.4];
+const P_FAIL_COOL=0.3, P_CHURN=[0.06,0.04,0.02], P_START=[0.5,0.35,0.15];
+const enc=(d,I,A)=>(d*3+I)*3+A;
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function startLead(r){const u=r();const I=u<P_START[0]?0:(u<P_START[0]+P_START[1]?1:2);return {d:0,I,A:0,done:false,G:0,outcome:null,hist:[]};}
+// one day: returns {r, outcome}; mutates s
+function step(s,a,r){
+  const d=s.d,I=s.I,A=s.A; let rew=COST[a];
+  const rec={d,I,A,a};
+  const finish=(I2,A2)=>{
+    if(r()<P_CHURN[I2]){s.done=true;s.outcome="competitor";}
+    else if(d+1>=DAYS){s.done=true;s.outcome="timeout";}
+    else {s.d=d+1;}
+    s.I=I2;s.A=A2;};
+  if(a===0){
+    const cool=I>0&&r()<P_COOL_WAIT, calm=A>0&&r()<P_CALM_WAIT;
+    finish(I-(cool?1:0),A-(calm?1:0));
+  } else if(A===2&&r()<P_BLOCK[a]){rew+=R_BLOCK;s.done=true;s.outcome="blocked";}
+  else if(a===1||a===2){
+    const up=I<2&&r()<P_UP[a], ann=A<2&&r()<P_ANNOY[a];
+    finish(I+(up?1:0),A+(ann?1:0));
+  } else {
+    if(r()<P_SALE[I]*SALE_MULT[A]){rew+=R_SALE;s.done=true;s.outcome="sale";}
+    else{const cool=I>0&&r()<P_FAIL_COOL, ann=A<2&&r()<P_ANNOY[3];finish(I-(cool?1:0),A+(ann?1:0));}
+  }
+  s.G+=rew; rec.r=rew; rec.outcome=s.outcome; s.hist.push(rec); return rec;
+}
+const SCRIPT={0:2,1:1,2:3,4:1,6:3,8:1,10:3,12:1};
+const scriptPolicy=s=>SCRIPT[s.d]??0;
+const makeAgent=Q=>s=>{const q=Q[enc(s.d,s.I,s.A)];let b=0;for(let i=1;i<4;i++)if(q[i]>q[b])b=i;return b;};
+
+
+const Q=[[2.8252, 2.9371, 3.1461, 2.3224], [0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [4.1658, 4.7439, 4.9282, 3.8839], [0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [6.3041, 6.3559, 5.9218, 7.0612], [0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [2.6329, 2.7562, 3.0367, 2.277], [2.4506, 2.0769, 2.1313, 1.4843], [0.0, 0.0, 0.0, 0.0], [4.1124, 4.5498, 4.9098, 3.7684], [3.5745, 3.539, 3.5926, 2.8335], [0.0, 0.0, 0.0, 0.0], [5.9878, 6.1702, 5.7299, 6.9668], [5.5749, 5.0074, 4.4039, 5.3594], [0.0, 0.0, 0.0, 0.0], [2.4973, 2.7732, 2.8838, 2.1782], [2.3324, 2.0365, 2.0095, 1.5791], [1.7767, 0.9607, -0.0067, 0.3096], [4.0707, 4.5772, 4.642, 3.6981], [3.4603, 3.4007, 3.4717, 2.9899], [2.5676, 1.6375, 1.3061, 1.5671], [6.1594, 6.3862, 5.8144, 6.9855], [5.5266, 4.9076, 4.2621, 5.4428], [4.1193, 2.7853, 1.9612, 2.9763], [2.4252, 2.5145, 2.7084, 2.0186], [2.0874, 1.9685, 1.9683, 1.6003], [1.6926, 0.8569, 0.6304, 0.2924], [3.9439, 4.4023, 4.5385, 3.9452], [3.2876, 3.2426, 3.343, 2.8197], [2.3159, 1.9915, 1.4025, 0.8411], [6.2491, 6.2887, 5.491, 6.7615], [5.2593, 4.8011, 4.2729, 5.21], [4.0504, 2.9256, 1.5897, 2.5237], [2.4154, 2.4272, 2.4457, 2.0624], [1.9066, 1.7679, 1.7853, 1.3176], [1.463, 0.6764, 0.6324, 0.1733], [3.6451, 4.2609, 4.3441, 4.1711], [3.0491, 3.0479, 3.0757, 2.4867], [2.1648, 1.7047, 1.1689, 0.5724], [5.7042, 6.021, 5.6832, 6.5402], [5.1319, 4.682, 4.1724, 4.9937], [3.7735, 2.6082, 1.6297, 2.2635], [2.1294, 2.109, 2.1452, 1.6624], [1.6506, 1.6323, 1.6165, 0.9535], [1.1704, 0.5783, 0.4784, 0.3919], [3.5616, 4.0652, 4.2293, 3.5254], [2.8808, 2.9042, 2.9566, 2.4984], [1.8744, 1.5031, 1.0616, 0.4634], [5.8735, 5.7327, 5.5353, 6.5386], [5.026, 4.5601, 4.0945, 4.9125], [3.6862, 2.3362, 1.917, 2.4617], [1.906, 1.8893, 1.9178, 1.6657], [1.3778, 1.3575, 1.3621, 0.8416], [0.8573, 0.4101, 0.1188, -0.0305], [3.3789, 3.9023, 4.0274, 3.2102], [2.6516, 2.6255, 2.6137, 2.0614], [1.6387, 1.4304, 1.2178, 0.7648], [5.7967, 6.0351, 5.439, 6.3823], [4.9415, 4.4764, 3.8327, 4.8868], [3.4717, 2.3113, 1.5806, 2.1054], [1.6007, 1.6946, 1.7235, 1.046], [1.0491, 1.0339, 1.0168, 0.5817], [0.5777, 0.4592, -0.0704, -0.0061], [3.1766, 3.6555, 3.8067, 3.3909], [2.3001, 2.2769, 2.4329, 1.5676], [1.4043, 1.2471, 0.6788, 0.2217], [5.6354, 5.9873, 5.2798, 6.1567], [4.5857, 4.1124, 3.5106, 4.6182], [3.2233, 2.3277, 1.3202, 1.7203], [1.239, 1.341, 1.4244, 0.6259], [0.7069, 0.7066, 0.6893, 0.1991], [0.3285, 0.0997, -0.0554, -0.2372], [2.7291, 3.4385, 3.6015, 2.7246], [1.9344, 1.9233, 1.9327, 1.6524], [0.9694, 0.8912, 0.7436, 0.3707], [5.542, 5.9836, 4.9892, 6.2189], [4.3396, 3.7091, 3.3395, 4.8683], [2.7205, 2.1301, 1.4621, 1.5081], [0.8347, 0.9768, 1.0706, 0.3279], [0.3869, 0.3847, 0.3742, -0.0094], [0.1451, -0.0062, -0.2407, -0.529], [2.3757, 3.0949, 3.1978, 2.4342], [1.6838, 1.6762, 1.7964, 1.2465], [0.7897, 0.3284, 0.2579, 0.4005], [5.1558, 5.3447, 4.6957, 6.0187], [4.0513, 3.381, 3.0306, 3.9497], [2.4722, 1.453, 0.8565, 1.436], [0.4082, 0.5826, 0.698, 0.118], [0.1984, 0.1571, 0.1651, -0.2102], [0.0402, -0.1668, -0.5697, -0.4775], [2.1357, 2.6615, 2.7829, 2.0215], [1.3278, 1.3075, 1.5116, 1.1404], [0.5264, 0.2728, 0.1117, -0.0037], [5.0133, 4.8757, 4.3886, 5.9236], [3.6866, 3.0483, 2.5812, 3.5825], [2.1555, 1.3446, 0.6573, 2.0508], [0.0677, 0.3161, 0.374, -0.1649], [0.0568, 0.0156, -0.0444, -0.2852], [0.0086, -0.341, -0.5439, -0.6382], [1.54, 2.0577, 2.4126, 1.0021], [0.8896, 0.9826, 1.143, 0.8402], [0.3587, 0.0455, -0.2908, 0.1091], [4.2279, 4.4131, 4.0672, 5.3166], [3.2093, 2.6434, 1.9696, 3.6181], [1.8063, 0.7866, -0.0138, 0.9001], [0.0046, 0.0566, 0.0794, -0.2898], [0.0033, 0.0253, -0.1615, -0.2874], [0.0, -0.3386, -0.678, -0.5323], [0.5264, 1.4716, 1.6721, 0.3053], [0.5331, 0.514, 0.8047, 0.5006], [0.2448, -0.1314, -0.5033, -0.3627], [3.3303, 3.1392, 3.2159, 4.8596], [2.6965, 1.8772, 1.5157, 3.1849], [1.2728, 0.1683, -0.3971, 0.2364], [0.0, -0.0998, -0.2994, -0.0656], [0.0, -0.0998, -0.2997, -0.2997], [0.0, -0.2537, -0.6534, -0.1975], [0.0, -0.0996, -0.2989, 0.6808], [0.0, -0.0999, -0.2999, 0.667], [0.0, -0.322, -0.668, -0.3209], [0.0, -0.0998, -0.2995, 3.7245], [0.0, -0.1, -0.2999, 2.7385], [0.0, -0.3687, -0.4983, 0.4793]];
+const agent=makeAgent(Q);
+const IN=["cold","warm","hot"],AN=["calm","irritated","near block"];
+const OUT={sale:"Sale, +10",blocked:"Blocked us, −1",competitor:"Went to a competitor",timeout:"No decision in 14 days"};
+let leadNo=0,L=null,timer=null;
+const tally={ag:{n:0,G:0,s:0},sc:{n:0,G:0,s:0}};
+const $=i=>document.getElementById(i);
+function newLead(){
+  leadNo++;const seed=1000+leadNo;
+  const ra=rng(seed),rb=rng(seed);
+  L={ag:{s:startLead(ra),r:ra,pol:agent,name:"Q-learning agent"},sc:{s:startLead(rb),r:rb,pol:scriptPolicy,name:"Fixed sales script"},counted:false};
+  render();
+}
+function next(){
+  if(!L)return;
+  for(const k of["ag","sc"]){const x=L[k];if(!x.s.done)step(x.s,x.pol(x.s),x.r);}
+  if(L.ag.s.done&&L.sc.s.done&&!L.counted){L.counted=true;for(const k of["ag","sc"]){tally[k].n++;tally[k].G+=L[k].s.G;tally[k].s+=L[k].s.outcome==="sale";}stop();}
+  render();
+}
+function lane(k){
+  const x=L[k],s=x.s,cells=[];
+  for(let d=0;d<DAYS;d++){const h=s.hist.find(h=>h.d===d);
+    cells.push(`<div class="d ${h?"a"+h.a:""} ${!s.done&&d===s.d?"now":""}">${h?ACT[h.a][0]:""}<small>${d}</small></div>`);}
+  let why="";
+  if(k==="ag"&&!s.done){const q=Q[enc(s.d,s.I,s.A)],mx=Math.max(...q),mn=Math.min(...q,0),b=q.indexOf(mx);
+    why=`<div class="why"><h3>Agent's Q-values for today's state (it picks the highest)</h3>${q.map((v,i)=>`<div class="qr ${i===b?"best":""}"><span>${ACT[i]}</span><div class="qb" style="width:${Math.max(3,(v-mn)/(mx-mn||1)*100)}%"></div><span>${v.toFixed(2)}</span></div>`).join("")}</div>`;}
+  const res=s.done?`<span class="res ${s.outcome}">${OUT[s.outcome]}</span>`:`<span class="meta">day ${s.d} in progress</span>`;
+  return `<section class="lane ${k}"><div class="top"><h2>${x.name}</h2><div class="state"><span>day <b>${s.d}</b></span><span>interest <b>${IN[s.I]}</b></span><span>annoyance <b>${AN[s.A]}</b></span></div></div>
+  <div class="days">${cells.join("")}</div>
+  <div class="foot">${res}<span>profit <span class="num">${(s.G>=0?"+":"")+s.G.toFixed(1)}</span></span></div>${why}</section>`;
+}
+function render(){
+  $("lanes").innerHTML=lane("ag")+lane("sc")+`<p class="legend">W wait · M WhatsApp message · C call · I invite to paid consultation</p>`;
+  const done=L.ag.s.done&&L.sc.s.done;$("next").disabled=done;$("auto").disabled=done;
+  const t=tally,mx=Math.max(t.ag.n?t.ag.G/t.ag.n:0,t.sc.n?t.sc.G/t.sc.n:0,0.01);
+  if(t.ag.n){$("sm").textContent=`${t.ag.n} leads played, same leads for both.`;
+    $("rows").innerHTML=[["Q-learning agent",t.ag,""],["Fixed script",t.sc,"sc"]].map(([n,v,c])=>{const m=v.G/v.n;
+      return `<div class="row"><span>${n}</span><div class="track"><div class="fill ${c}" style="width:${Math.max(0,m/mx*100)}%"></div></div><span class="num" style="font-size:18px">${m.toFixed(2)}</span></div><div class="meta" style="margin:-6px 0 4px 160px">sale rate ${(v.s/v.n*100).toFixed(1)}% · profit per lead</div>`}).join("");}
+}
+function stop(){clearInterval(timer);timer=null;$("auto").textContent="Auto-play";}
+$("next").onclick=()=>{stop();next();};
+$("new").onclick=()=>{stop();newLead();};
+$("auto").onclick=()=>{if(timer){stop();return;}$("auto").textContent="Pause";timer=setInterval(next,900);};
+$("bulk").onclick=()=>{stop();
+  for(let i=0;i<1000;i++){const seed=500000+tally.ag.n*7+i;
+    for(const [k,pol] of [["ag",agent],["sc",scriptPolicy]]){const r=rng(seed),s=startLead(r);while(!s.done)step(s,pol(s),r);tally[k].n++;tally[k].G+=s.G;tally[k].s+=s.outcome==="sale";}}
+  render();};
+newLead();
+}
+</script></body></html>

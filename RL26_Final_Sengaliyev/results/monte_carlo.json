@@ -1,0 +1,366 @@
+{
+  "Q-learning": [
+    {
+      "mean_return": 4.1536,
+      "se_return": 0.0518314321019145,
+      "contacts_per_lead": 4.7606,
+      "calls_per_lead": 3.1572,
+      "sale_rate": 0.5591,
+      "blocked_rate": 0.0144,
+      "competitor_rate": 0.2434,
+      "timeout_rate": 0.1831
+    },
+    {
+      "mean_return": 4.114669999999999,
+      "se_return": 0.05157116187932708,
+      "contacts_per_lead": 4.6485,
+      "calls_per_lead": 3.0565,
+      "sale_rate": 0.5503,
+      "blocked_rate": 0.0101,
+      "competitor_rate": 0.2573,
+      "timeout_rate": 0.1823
+    },
+    {
+      "mean_return": 4.0723899999999995,
+      "se_return": 0.051625987574566594,
+      "contacts_per_lead": 4.7307,
+      "calls_per_lead": 3.0379,
+      "sale_rate": 0.5481,
+      "blocked_rate": 0.0111,
+      "competitor_rate": 0.2522,
+      "timeout_rate": 0.1886
+    },
+    {
+      "mean_return": 4.02435,
+      "se_return": 0.05184691329280653,
+      "contacts_per_lead": 4.6881,
+      "calls_per_lead": 3.0657,
+      "sale_rate": 0.5424,
+      "blocked_rate": 0.0119,
+      "competitor_rate": 0.2517,
+      "timeout_rate": 0.194
+    },
+    {
+      "mean_return": 4.0331399999999995,
+      "se_return": 0.05192603591032667,
+      "contacts_per_lead": 4.7468,
+      "calls_per_lead": 3.1066,
+      "sale_rate": 0.5455,
+      "blocked_rate": 0.0151,
+      "competitor_rate": 0.2507,
+      "timeout_rate": 0.1887
+    }
+  ],
+  "SARSA": [
+    {
+      "mean_return": 4.003489999999999,
+      "se_return": 0.051755175024379735,
+      "contacts_per_lead": 4.6913,
+      "calls_per_lead": 2.5104,
+      "sale_rate": 0.5333,
+      "blocked_rate": 0.0095,
+      "competitor_rate": 0.2601,
+      "timeout_rate": 0.1971
+    },
+    {
+      "mean_return": 3.9738300000000004,
+      "se_return": 0.05128828191601069,
+      "contacts_per_lead": 4.5927,
+      "calls_per_lead": 2.347,
+      "sale_rate": 0.5243,
+      "blocked_rate": 0.0131,
+      "competitor_rate": 0.2801,
+      "timeout_rate": 0.1825
+    },
+    {
+      "mean_return": 3.9022299999999994,
+      "se_return": 0.05127489750571347,
+      "contacts_per_lead": 4.7677,
+      "calls_per_lead": 2.2394,
+      "sale_rate": 0.5159,
+      "blocked_rate": 0.0076,
+      "competitor_rate": 0.2763,
+      "timeout_rate": 0.2002
+    },
+    {
+      "mean_return": 3.9024699999999997,
+      "se_return": 0.05124099778395605,
+      "contacts_per_lead": 4.5713,
+      "calls_per_lead": 2.44,
+      "sale_rate": 0.5177,
+      "blocked_rate": 0.0046,
+      "competitor_rate": 0.2734,
+      "timeout_rate": 0.2043
+    },
+    {
+      "mean_return": 3.9985499999999994,
+      "se_return": 0.05178862709070007,
+      "contacts_per_lead": 4.7305,
+      "calls_per_lead": 2.4477,
+      "sale_rate": 0.5324,
+      "blocked_rate": 0.0176,
+      "competitor_rate": 0.2614,
+      "timeout_rate": 0.1886
+    }
+  ],
+  "Optimal (DP, knows model)": [
+    {
+      "mean_return": 4.17948,
+      "se_return": 0.05162460075293842,
+      "contacts_per_lead": 4.722,
+      "calls_per_lead": 3.0957,
+      "sale_rate": 0.5602,
+      "blocked_rate": 0.0094,
+      "competitor_rate": 0.2461,
+      "timeout_rate": 0.1843
+    },
+    {
+      "mean_return": 4.10112,
+      "se_return": 0.05186791785535896,
+      "contacts_per_lead": 4.701,
+      "calls_per_lead": 3.1032,
+      "sale_rate": 0.5517,
+      "blocked_rate": 0.0088,
+      "competitor_rate": 0.2512,
+      "timeout_rate": 0.1883
+    },
+    {
+      "mean_return": 4.17047,
+      "se_return": 0.051755412858811384,
+      "contacts_per_lead": 4.7495,
+      "calls_per_lead": 3.1183,
+      "sale_rate": 0.5601,
+      "blocked_rate": 0.0092,
+      "competitor_rate": 0.2396,
+      "timeout_rate": 0.1911
+    },
+    {
+      "mean_return": 4.061349999999999,
+      "se_return": 0.05188136163709016,
+      "contacts_per_lead": 4.7329,
+      "calls_per_lead": 3.1085,
+      "sale_rate": 0.5487,
+      "blocked_rate": 0.0091,
+      "competitor_rate": 0.251,
+      "timeout_rate": 0.1912
+    },
+    {
+      "mean_return": 4.02655,
+      "se_return": 0.0518678902361929,
+      "contacts_per_lead": 4.7671,
+      "calls_per_lead": 3.1488,
+      "sale_rate": 0.5461,
+      "blocked_rate": 0.0072,
+      "competitor_rate": 0.2511,
+      "timeout_rate": 0.1956
+    }
+  ],
+  "Fixed sales script": [
+    {
+      "mean_return": 1.4029199999999997,
+      "se_return": 0.046355891041198014,
+      "contacts_per_lead": 5.275,
+      "calls_per_lead": 1.0,
+      "sale_rate": 0.2642,
+      "blocked_rate": 0.1315,
+      "competitor_rate": 0.3276,
+      "timeout_rate": 0.2767
+    },
+    {
+      "mean_return": 1.4202399999999995,
+      "se_return": 0.04653849608014573,
+      "contacts_per_lead": 5.2722,
+      "calls_per_lead": 1.0,
+      "sale_rate": 0.2663,
+      "blocked_rate": 0.1352,
+      "competitor_rate": 0.3288,
+      "timeout_rate": 0.2697
+    },
+    {
+      "mean_return": 1.3939099999999998,
+      "se_return": 0.04630435185260721,
+      "contacts_per_lead": 5.2965,
+      "calls_per_lead": 1.0,
+      "sale_rate": 0.2635,
+      "blocked_rate": 0.1292,
+      "competitor_rate": 0.3327,
+      "timeout_rate": 0.2746
+    },
+    {
+      "mean_return": 1.3559399999999997,
+      "se_return": 0.04611815434355549,
+      "contacts_per_lead": 5.3058,
+      "calls_per_lead": 1.0,
+      "sale_rate": 0.26,
+      "blocked_rate": 0.1297,
+      "competitor_rate": 0.3363,
+      "timeout_rate": 0.274
+    },
+    {
+      "mean_return": 1.3867299999999996,
+      "se_return": 0.04631953627416907,
+      "contacts_per_lead": 5.3057,
+      "calls_per_lead": 1.0,
+      "sale_rate": 0.263,
+      "blocked_rate": 0.1298,
+      "competitor_rate": 0.3295,
+      "timeout_rate": 0.2777
+    }
+  ],
+  "Hand-written heuristic": [
+    {
+      "mean_return": 3.5126799999999996,
+      "se_return": 0.05017661498177316,
+      "contacts_per_lead": 5.3936,
+      "calls_per_lead": 0.8478,
+      "sale_rate": 0.4505,
+      "blocked_rate": 0.0,
+      "competitor_rate": 0.2957,
+      "timeout_rate": 0.2538
+    },
+    {
+      "mean_return": 3.5737099999999993,
+      "se_return": 0.05026907878227093,
+      "contacts_per_lead": 5.3593,
+      "calls_per_lead": 0.8624,
+      "sale_rate": 0.4569,
+      "blocked_rate": 0.0,
+      "competitor_rate": 0.2974,
+      "timeout_rate": 0.2457
+    },
+    {
+      "mean_return": 3.5349799999999996,
+      "se_return": 0.050119060565649055,
+      "contacts_per_lead": 5.391,
+      "calls_per_lead": 0.8429,
+      "sale_rate": 0.4525,
+      "blocked_rate": 0.0,
+      "competitor_rate": 0.2993,
+      "timeout_rate": 0.2482
+    },
+    {
+      "mean_return": 3.5416,
+      "se_return": 0.05024709564802832,
+      "contacts_per_lead": 5.439,
+      "calls_per_lead": 0.8647,
+      "sale_rate": 0.454,
+      "blocked_rate": 0.0,
+      "competitor_rate": 0.2944,
+      "timeout_rate": 0.2516
+    },
+    {
+      "mean_return": 3.6647199999999995,
+      "se_return": 0.050218698947029614,
+      "contacts_per_lead": 5.333,
+      "calls_per_lead": 0.8505,
+      "sale_rate": 0.4651,
+      "blocked_rate": 0.0,
+      "competitor_rate": 0.2939,
+      "timeout_rate": 0.241
+    }
+  ],
+  "Always invite": [
+    {
+      "mean_return": 0.30838999999999983,
+      "se_return": 0.050466645906231004,
+      "contacts_per_lead": 4.8507,
+      "calls_per_lead": 0.0,
+      "sale_rate": 0.2289,
+      "blocked_rate": 0.5254,
+      "competitor_rate": 0.2347,
+      "timeout_rate": 0.011
+    },
+    {
+      "mean_return": 0.2509799999999998,
+      "se_return": 0.05017242301467127,
+      "contacts_per_lead": 4.8894,
+      "calls_per_lead": 0.0,
+      "sale_rate": 0.2251,
+      "blocked_rate": 0.5332,
+      "competitor_rate": 0.2303,
+      "timeout_rate": 0.0114
+    },
+    {
+      "mean_return": 0.32561999999999974,
+      "se_return": 0.050554718271531796,
+      "contacts_per_lead": 4.8776,
+      "calls_per_lead": 0.0,
+      "sale_rate": 0.231,
+      "blocked_rate": 0.5211,
+      "competitor_rate": 0.2369,
+      "timeout_rate": 0.011
+    },
+    {
+      "mean_return": 0.29613999999999985,
+      "se_return": 0.05047915930948592,
+      "contacts_per_lead": 4.9162,
+      "calls_per_lead": 0.0,
+      "sale_rate": 0.2297,
+      "blocked_rate": 0.526,
+      "competitor_rate": 0.2324,
+      "timeout_rate": 0.0119
+    },
+    {
+      "mean_return": 0.20600999999999986,
+      "se_return": 0.049925479900991776,
+      "contacts_per_lead": 4.9253,
+      "calls_per_lead": 0.0,
+      "sale_rate": 0.2218,
+      "blocked_rate": 0.5344,
+      "competitor_rate": 0.2318,
+      "timeout_rate": 0.012
+    }
+  ],
+  "Random": [
+    {
+      "mean_return": 0.5046599999999999,
+      "se_return": 0.045610201243644476,
+      "contacts_per_lead": 5.5728,
+      "calls_per_lead": 1.8555,
+      "sale_rate": 0.2169,
+      "blocked_rate": 0.3625,
+      "competitor_rate": 0.2823,
+      "timeout_rate": 0.1383
+    },
+    {
+      "mean_return": 0.5183299999999997,
+      "se_return": 0.04541503004078452,
+      "contacts_per_lead": 5.5591,
+      "calls_per_lead": 1.8672,
+      "sale_rate": 0.2168,
+      "blocked_rate": 0.3512,
+      "competitor_rate": 0.2913,
+      "timeout_rate": 0.1407
+    },
+    {
+      "mean_return": 0.43493999999999977,
+      "se_return": 0.04520674822024324,
+      "contacts_per_lead": 5.6016,
+      "calls_per_lead": 1.8555,
+      "sale_rate": 0.2108,
+      "blocked_rate": 0.3699,
+      "competitor_rate": 0.2801,
+      "timeout_rate": 0.1392
+    },
+    {
+      "mean_return": 0.3914399999999998,
+      "se_return": 0.04508172255815965,
+      "contacts_per_lead": 5.7076,
+      "calls_per_lead": 1.9115,
+      "sale_rate": 0.209,
+      "blocked_rate": 0.3663,
+      "competitor_rate": 0.2738,
+      "timeout_rate": 0.1509
+    },
+    {
+      "mean_return": 0.40065999999999985,
+      "se_return": 0.0448851225225284,
+      "contacts_per_lead": 5.6714,
+      "calls_per_lead": 1.8856,
+      "sale_rate": 0.2082,
+      "blocked_rate": 0.3625,
+      "competitor_rate": 0.2797,
+      "timeout_rate": 0.1496
+    }
+  ]
+}
